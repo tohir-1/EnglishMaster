@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">EM</div><span>EnglishMaster</span></a>
+      <div class="nav-actions">
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <a href="dashboard.html" class="btn btn-secondary btn-sm">← Dashboard</a>
+        <button class="btn btn-primary btn-sm" onclick="Auth.logout()">Chiqish</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Profil</h1>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="container" style="max-width:560px;">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:2rem;">
+          <div style="width:80px;height:80px;border-radius:50%;background:var(--gradient-primary);color:white;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;margin:0 auto 1rem;" id="avatarLetter">U</div>
+          <h2 id="profileName">User</h2>
+          <p style="color:var(--text-secondary);" id="profileEmail">email</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label">To'liq ism</label>
+          <input type="text" class="form-input" id="editName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="editUsername" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Level</label>
+          <input type="text" class="form-input" id="editLevel" disabled>
+        </div>
+        <div class="form-group">
+          <label class="form-label">XP</label>
+          <input type="text" class="form-input" id="editXP" disabled>
+        </div>
+        <button class="btn btn-primary w-full" onclick="saveProfile()">Saqlash</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.requireAuth()) return;
+      const u = Auth.getCurrentUser();
+      document.getElementById('profileName').textContent = u.displayName || u.username;
+      document.getElementById('profileEmail').textContent = u.email;
+      document.getElementById('avatarLetter').textContent = (u.displayName || u.username || 'U')[0].toUpperCase();
+      document.getElementById('editName').value = u.displayName || '';
+      document.getElementById('editUsername').value = u.username || '';
+      document.getElementById('editLevel').value = u.level || 'A1';
+      document.getElementById('editXP').value = u.xp || 0;
+    });
+
+    function saveProfile() {
+      const name = document.getElementById('editName').value.trim();
+      if (!name) { showToast('Ism kiriting', 'error'); return; }
+      const users = Auth.getUsers();
+      const u = Auth.getCurrentUser();
+      const idx = users.findIndex(x => x.id === u.id);
+      if (idx >= 0) {
+        users[idx].displayName = name;
+        Auth.saveUsers(users);
+        Auth.setSession(users[idx]);
+        showToast('Profil yangilandi!', 'success');
+        document.getElementById('profileName').textContent = name;
+      }
+    }
+  </script>
+</body>
+</html>

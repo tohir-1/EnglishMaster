@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EnglishMaster — professional ingliz tili o'rganish platformasi. A1 dan C2 gacha CEFR, Vocabulary, Grammar, Listening, Speaking, Writing va IELTS.">
+  <meta name="keywords" content="ingliz tili, english learning, CEFR, IELTS, vocabulary, grammar, online course">
+  <meta property="og:title" content="EnglishMaster — Ingliz tilini professional o'rganing">
+  <meta property="og:description" content="0% dan C2 gacha to'liq o'quv platformasi">
+  <meta property="og:type" content="website">
+  <title>EnglishMaster — Professional English Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">EM</div>
+        <span>EnglishMaster</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="courses.html" class="nav-link" data-i18n="nav_courses">Kurslar</a>
+        <a href="vocabulary.html" class="nav-link" data-i18n="nav_vocabulary">Lug'at</a>
+        <a href="grammar.html" class="nav-link" data-i18n="nav_grammar">Grammatika</a>
+        <a href="ielts.html" class="nav-link" data-i18n="nav_ielts">IELTS</a>
+        <a href="leaderboard.html" class="nav-link" data-i18n="nav_leaderboard">Reyting</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- Language -->
+        <div class="lang-switcher">
+          <button class="lang-btn" aria-label="Language">
+            <span class="lang-current">🇺🇿</span>
+          </button>
+          <div class="lang-dropdown">
+            <button class="lang-option" data-lang="uz">🇺🇿 O'zbek</button>
+            <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+
+        <!-- Theme -->
+        <button class="theme-btn" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Auth buttons -->
+        <div class="auth-guest flex gap-1">
+          <a href="login.html" class="btn btn-secondary btn-sm" data-i18n="nav_login">Kirish</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="nav_register">Ro'yxatdan o'tish</a>
+        </div>
+        <div class="auth-user hidden flex gap-1 items-center">
+          <a href="dashboard.html" class="btn btn-primary btn-sm">
+            <span data-i18n="nav_dashboard">Kabinet</span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+    <a href="courses.html" class="nav-link" data-i18n="nav_courses">Kurslar</a>
+    <a href="vocabulary.html" class="nav-link" data-i18n="nav_vocabulary">Lug'at</a>
+    <a href="grammar.html" class="nav-link" data-i18n="nav_grammar">Grammatika</a>
+    <a href="listening.html" class="nav-link" data-i18n="nav_listening">Listening</a>
+    <a href="speaking.html" class="nav-link" data-i18n="nav_speaking">Speaking</a>
+    <a href="reading.html" class="nav-link" data-i18n="nav_reading">Reading</a>
+    <a href="writing.html" class="nav-link" data-i18n="nav_writing">Writing</a>
+    <a href="ielts.html" class="nav-link" data-i18n="nav_ielts">IELTS</a>
+    <a href="leaderboard.html" class="nav-link" data-i18n="nav_leaderboard">Reyting</a>
+    <a href="dashboard.html" class="nav-link auth-user hidden" data-i18n="nav_dashboard">Kabinet</a>
+    <a href="login.html" class="nav-link auth-guest" data-i18n="nav_login">Kirish</a>
+    <a href="register.html" class="nav-link auth-guest" data-i18n="nav_register">Ro'yxatdan o'tish</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>🚀</span>
+          <span data-i18n="hero_badge">0% dan C2 gacha • Professional platforma</span>
+        </div>
+        <h1 data-i18n="hero_title">Ingliz tilini professional darajada o'rganing</h1>
+        <p data-i18n="hero_desc">EnglishMaster — CEFR tizimi asosida A1 dan C2 gacha to'liq o'quv platformasi. Vocabulary, Grammar, Listening, Speaking, Writing va IELTS tayyorgarlik.</p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-lg" style="background:#fff;color:#4F46E5;" data-i18n="hero_start">Boshlash</a>
+          <a href="courses.html" class="btn btn-lg btn-outline" style="border-color:#fff;color:#fff;" data-i18n="hero_demo">Demo dars</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value">12K+</span>
+            <span class="hero-stat-label" data-i18n="hero_students">O'quvchilar</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">500+</span>
+            <span class="hero-stat-label" data-i18n="hero_lessons">Darslar</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">5000+</span>
+            <span class="hero-stat-label" data-i18n="hero_words">So'zlar</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">98%</span>
+            <span class="hero-stat-label" data-i18n="hero_success">Muvaffaqiyat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="features_title">Nima uchun EnglishMaster?</h2>
+        <p data-i18n="features_desc">Zamonaviy texnologiyalar va professional metodika bilan ingliz tilini o'rganing</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3 data-i18n="feat_cefr">CEFR tizimi</h3>
+          <p data-i18n="feat_cefr_desc">A1 dan C2 gacha xalqaro standartga asoslangan 6 ta daraja</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3 data-i18n="feat_vocab">5000+ so'z</h3>
+          <p data-i18n="feat_vocab_desc">Audio, tarjima, misollar va flashcard bilan interaktiv lug'at</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 data-i18n="feat_ai">AI yordamchi</h3>
+          <p data-i18n="feat_ai_desc">Speaking va Writing uchun sun'iy intellekt feedback</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎮</div>
+          <h3 data-i18n="feat_gamify">Gamification</h3>
+          <p data-i18n="feat_gamify_desc">XP, streak, badge va leaderboard bilan qiziqarli o'rganish</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 data-i18n="feat_ielts">IELTS tayyorgarlik</h3>
+          <p data-i18n="feat_ielts_desc">To'liq IELTS Listening, Reading, Writing va Speaking amaliyoti</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3 data-i18n="feat_mobile">Mobil mos</h3>
+          <p data-i18n="feat_mobile_desc">Har qanday qurilmada mukammal ishlaydi — telefon, planshet, kompyuter</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Levels -->
+  <section class="section" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="levels_title">CEFR darajalari</h2>
+        <p data-i18n="levels_desc">O'zingizga mos darajadan boshlang yoki joylashuv testini topshiring</p>
+      </div>
+      <div class="levels-grid">
+        <a href="courses.html?level=A1" class="level-card">
+          <div class="level-badge">A1</div>
+          <h3 data-i18n="level_a1">Beginner</h3>
+          <p>30+ dars</p>
+        </a>
+        <a href="courses.html?level=A2" class="level-card">
+          <div class="level-badge">A2</div>
+          <h3 data-i18n="level_a2">Elementary</h3>
+          <p>30+ dars</p>
+        </a>
+        <a href="courses.html?level=B1" class="level-card">
+          <div class="level-badge">B1</div>
+          <h3 data-i18n="level_b1">Intermediate</h3>
+          <p>35+ dars</p>
+        </a>
+        <a href="courses.html?level=B2" class="level-card">
+          <div class="level-badge">B2</div>
+          <h3 data-i18n="level_b2">Upper Intermediate</h3>
+          <p>35+ dars</p>
+        </a>
+        <a href="courses.html?level=C1" class="level-card">
+          <div class="level-badge">C1</div>
+          <h3 data-i18n="level_c1">Advanced</h3>
+          <p>40+ dars</p>
+        </a>
+        <a href="courses.html?level=C2" class="level-card">
+          <div class="level-badge">C2</div>
+          <h3 data-i18n="level_c2">Proficiency</h3>
+          <p>40+ dars</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-section">
+        <h2 data-i18n="cta_title">Bugun o'rganishni boshlang!</h2>
+        <p data-i18n="cta_desc">Bepul ro'yxatdan o'ting va shaxsiy o'quv rejangizni oling</p>
+        <a href="register.html" class="btn btn-lg" style="background:#fff;color:#4F46E5;" data-i18n="cta_btn">Bepul boshlash</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">EM</div>
+            <span>EnglishMaster</span>
+          </a>
+          <p>Professional ingliz tili o'rganish platformasi. CEFR asosida A1 dan C2 gacha.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_courses">Kurslar</h4>
+          <a href="courses.html">CEFR Levels</a>
+          <a href="vocabulary.html" data-i18n="nav_vocabulary">Lug'at</a>
+          <a href="grammar.html" data-i18n="nav_grammar">Grammatika</a>
+          <a href="ielts.html" data-i18n="nav_ielts">IELTS</a>
+        </div>
+        <div class="footer-col">
+          <h4>Skills</h4>
+          <a href="listening.html" data-i18n="nav_listening">Listening</a>
+          <a href="speaking.html" data-i18n="nav_speaking">Speaking</a>
+          <a href="reading.html" data-i18n="nav_reading">Reading</a>
+          <a href="writing.html" data-i18n="nav_writing">Writing</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_about">Haqida</h4>
+          <a href="about.html" data-i18n="footer_about">Haqida</a>
+          <a href="contact.html" data-i18n="footer_contact">Aloqa</a>
+          <a href="#" data-i18n="footer_privacy">Maxfiylik</a>
+          <a href="#" data-i18n="footer_terms">Shartlar</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 EnglishMaster. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+        <span>Made with ❤️ for learners</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

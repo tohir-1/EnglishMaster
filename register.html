@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro'yxatdan o'tish — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">EM</div>
+        <span>EnglishMaster</span>
+      </a>
+      <h1 class="auth-title" data-i18n="register_title">Ro'yxatdan o'tish</h1>
+      <p class="auth-subtitle" data-i18n="register_subtitle">Yangi hisob yarating va EnglishMaster'ga qo'shiling</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" data-i18n="full_name">To'liq ism</label>
+          <input type="text" class="form-input" id="regName" required placeholder="Ism Familiya">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="username">Foydalanuvchi nomi</label>
+          <input type="text" class="form-input" id="regUsername" required placeholder="username" pattern="[a-zA-Z0-9_]{3,20}">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="email">Email</label>
+          <input type="email" class="form-input" id="regEmail" required placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="password">Parol</label>
+          <input type="password" class="form-input" id="regPassword" required placeholder="Kamida 6 ta belgi" minlength="6">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="confirm_password">Parolni tasdiqlang</label>
+          <input type="password" class="form-input" id="regConfirm" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary w-full" data-i18n="register_btn">Ro'yxatdan o'tish</button>
+      </form>
+
+      <div class="auth-footer">
+        <span data-i18n="have_account">Hisobingiz bormi?</span>
+        <a href="login.html" data-i18n="nav_login">Kirish</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+
+      if (password !== confirm) {
+        showToast('Parollar mos kelmadi', 'error');
+        return;
+      }
+
+      const result = Auth.register({ email, password, fullName, username });
+      if (result.success) {
+        showToast('Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 800);
+      } else {
+        showToast(result.error, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

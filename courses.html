@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurslar — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">EM</div><span>EnglishMaster</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="courses.html" class="nav-link active" data-i18n="nav_courses">Kurslar</a>
+        <a href="vocabulary.html" class="nav-link" data-i18n="nav_vocabulary">Lug'at</a>
+        <a href="grammar.html" class="nav-link" data-i18n="nav_grammar">Grammatika</a>
+        <a href="dashboard.html" class="nav-link auth-user hidden" data-i18n="nav_dashboard">Kabinet</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><span class="lang-current">🇺🇿</span></button>
+          <div class="lang-dropdown">
+            <button class="lang-option" data-lang="uz">🇺🇿 O'zbek</button>
+            <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest" data-i18n="nav_login">Kirish</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-user hidden">Kabinet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Kurslar</div>
+      <h1 data-i18n="nav_courses">Kurslar</h1>
+      <p>CEFR tizimi bo'yicha A1 dan C2 gacha to'liq o'quv dasturi</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="container">
+      <div class="levels-grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;" id="coursesGrid">
+        <!-- Levels will be rendered here -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom"><span>© 2026 EnglishMaster</span></div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    const levels = [
+      { code: 'A1', name: 'Beginner', lessons: 32, desc: 'Asosiy so\'zlar, salomlashish, oddiy gaplar', color: '#10B981' },
+      { code: 'A2', name: 'Elementary', lessons: 34, desc: 'Kundalik suhbatlar, oddiy grammatika', color: '#06B6D4' },
+      { code: 'B1', name: 'Intermediate', lessons: 38, desc: 'Murakkab gaplar, fikr bildirish', color: '#6366F1' },
+      { code: 'B2', name: 'Upper Intermediate', lessons: 40, desc: 'Akademik matnlar, bahs-munozara', color: '#8B5CF6' },
+      { code: 'C1', name: 'Advanced', lessons: 42, desc: 'Professional muloqot, murakkab mavzular', color: '#F59E0B' },
+      { code: 'C2', name: 'Proficiency', lessons: 45, desc: 'Native darajasiga yaqin bilim', color: '#EF4444' }
+    ];
+
+    const grid = document.getElementById('coursesGrid');
+    grid.innerHTML = levels.map(l => `
+      <div class="card" style="cursor:pointer;" onclick="openLevel('${l.code}')">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
+          <div style="width:56px;height:56px;border-radius:50%;background:${l.color};color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;">${l.code}</div>
+          <div>
+            <h3 style="margin:0;">${l.name}</h3>
+            <span style="font-size:0.85rem;color:var(--text-muted);">${l.lessons} dars</span>
+          </div>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:1.25rem;">${l.desc}</p>
+        <div class="progress-bar" style="margin-bottom:1rem;">
+          <div class="progress-fill" style="width:${Math.random()*30}%;"></div>
+        </div>
+        <button class="btn btn-primary btn-sm w-full" data-i18n="start_lesson">Boshlash</button>
+      </div>
+    `).join('');
+
+    function openLevel(code) {
+      showToast(`${code} darajasi ochilmoqda...`, 'info');
+      // In full version: navigate to level lessons page
+      setTimeout(() => {
+        window.location.href = `vocabulary.html`; // demo redirect
+      }, 600);
+    }
+
+    // Check URL param
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('level')) {
+      openLevel(params.get('level'));
+    }
+  </script>
+</body>
+</html>

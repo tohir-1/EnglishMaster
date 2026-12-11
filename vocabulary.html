@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lug'at — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .vocab-filters { display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem; align-items:center; }
+    .vocab-search { flex:1; min-width:200px; }
+    .filter-chip {
+      padding:0.45rem 1rem; border-radius:50px; border:1.5px solid var(--border);
+      background:var(--bg-secondary); font-size:0.85rem; font-weight:500; cursor:pointer; transition:var(--transition);
+    }
+    .filter-chip:hover, .filter-chip.active { background:var(--primary); color:white; border-color:var(--primary); }
+    .word-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
+    .word-card {
+      background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius-lg);
+      padding:1.5rem; transition:var(--transition); cursor:pointer;
+    }
+    .word-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--primary); }
+    .word-card .word-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem; }
+    .word-card .word-text { font-size:1.4rem; font-weight:800; color:var(--primary); }
+    .word-card .phonetic { color:var(--text-muted); font-size:0.9rem; }
+    .word-card .translation { font-size:1.05rem; margin:0.5rem 0; }
+    .word-card .example { font-size:0.9rem; color:var(--text-secondary); font-style:italic; margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid var(--border); }
+    .word-actions { display:flex; gap:0.5rem; margin-top:1rem; }
+    .mode-tabs { display:flex; gap:0.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+    .mode-tab {
+      padding:0.6rem 1.25rem; border-radius:var(--radius); font-weight:600; font-size:0.9rem;
+      background:var(--bg-tertiary); border:1px solid var(--border); cursor:pointer;
+    }
+    .mode-tab.active { background:var(--gradient-primary); color:white; border-color:transparent; }
+    .flashcard-area { max-width:480px; margin:0 auto; text-align:center; }
+    .flashcard {
+      background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius-xl);
+      padding:3rem 2rem; min-height:280px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      cursor:pointer; transition:var(--transition); box-shadow:var(--shadow);
+    }
+    .flashcard:hover { box-shadow:var(--shadow-lg); }
+    .flashcard .fc-word { font-size:2.2rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem; }
+    .flashcard .fc-back { display:none; }
+    .flashcard.flipped .fc-front { display:none; }
+    .flashcard.flipped .fc-back { display:block; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">EM</div><span>EnglishMaster</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="courses.html" class="nav-link" data-i18n="nav_courses">Kurslar</a>
+        <a href="vocabulary.html" class="nav-link active" data-i18n="nav_vocabulary">Lug'at</a>
+        <a href="grammar.html" class="nav-link" data-i18n="nav_grammar">Grammatika</a>
+        <a href="dashboard.html" class="nav-link auth-user hidden" data-i18n="nav_dashboard">Kabinet</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><span class="lang-current">🇺🇿</span></button>
+          <div class="lang-dropdown">
+            <button class="lang-option" data-lang="uz">🇺🇿 O'zbek</button>
+            <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest" data-i18n="nav_login">Kirish</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-user hidden" data-i18n="nav_dashboard">Kabinet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <span data-i18n="nav_vocabulary">Lug'at</span></div>
+      <h1 data-i18n="nav_vocabulary">Lug'at</h1>
+      <p>5000+ so'z • Audio • Flashcards • Quiz</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="container">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="list">📋 Ro'yxat</button>
+        <button class="mode-tab" data-mode="flashcards">🃏 Flashcards</button>
+        <button class="mode-tab" data-mode="quiz">❓ Quiz</button>
+      </div>
+
+      <div id="listMode">
+        <div class="vocab-filters">
+          <input type="text" class="form-input vocab-search" id="vocabSearch" placeholder="So'z qidirish..." data-i18n-placeholder="search">
+          <select class="form-input" id="levelFilter" style="width:auto;">
+            <option value="">Barcha darajalar</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+          </select>
+          <select class="form-input" id="categoryFilter" style="width:auto;">
+            <option value="">Barcha kategoriyalar</option>
+          </select>
+        </div>
+        <div class="word-grid" id="wordGrid"></div>
+        <p id="wordCount" style="text-align:center;margin-top:1.5rem;color:var(--text-muted);"></p>
+      </div>
+
+      <div id="flashcardMode" class="hidden">
+        <div class="flashcard-area">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="fc-front">
+              <div class="fc-word" id="fcWord">Loading...</div>
+              <div class="phonetic" id="fcPhonetic"></div>
+              <p style="margin-top:1rem;color:var(--text-muted);font-size:0.9rem;">Bosib, tarjimani ko'ring</p>
+            </div>
+            <div class="fc-back">
+              <div class="fc-word" id="fcTranslation" style="color:var(--text);"></div>
+              <p id="fcExample" style="margin-top:1rem;font-style:italic;color:var(--text-secondary);"></p>
+            </div>
+          </div>
+          <div class="flex gap-2 justify-center" style="margin-top:1.5rem;">
+            <button class="btn btn-secondary" onclick="prevCard()">← Oldingi</button>
+            <button class="btn btn-primary" onclick="playCurrentWord()">🔊</button>
+            <button class="btn btn-secondary" onclick="nextCard()">Keyingi →</button>
+          </div>
+          <p style="margin-top:1rem;color:var(--text-muted);" id="fcCounter">1 / 20</p>
+        </div>
+      </div>
+
+      <div id="quizMode" class="hidden">
+        <div class="card" style="max-width:560px;margin:0 auto;text-align:center;">
+          <h3 id="quizQuestion" style="margin-bottom:1.5rem;">Yuklanmoqda...</h3>
+          <div id="quizOptions" class="flex flex-col gap-2"></div>
+          <div id="quizResult" style="margin-top:1.5rem;"></div>
+          <button class="btn btn-primary" id="nextQuizBtn" style="margin-top:1rem;display:none;" onclick="nextQuizQuestion()">Keyingi savol</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 EnglishMaster</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/vocabulary.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grammatika — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">EM</div><span>EnglishMaster</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="courses.html" class="nav-link" data-i18n="nav_courses">Kurslar</a>
+        <a href="vocabulary.html" class="nav-link" data-i18n="nav_vocabulary">Lug'at</a>
+        <a href="grammar.html" class="nav-link active" data-i18n="nav_grammar">Grammatika</a>
+        <a href="dashboard.html" class="nav-link auth-user hidden">Kabinet</a>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn"><span class="lang-current">🇺🇿</span></button>
+          <div class="lang-dropdown">
+            <button class="lang-option" data-lang="uz">🇺🇿 O'zbek</button>
+            <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest">Kirish</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-user hidden">Kabinet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Grammatika</div>
+      <h1 data-i18n="nav_grammar">Grammatika</h1>
+      <p>Professional Grammar Academy — barcha asosiy mavzular</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="container">
+      <div class="features-grid" id="grammarTopics">
+        <!-- Topics rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Topic Modal -->
+  <div class="modal-overlay" id="topicModal">
+    <div class="modal" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 id="modalTitle">Topic</h3>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    const topics = [
+      { id: 'nouns', title: 'Nouns', uz: 'Otlar', icon: '📦', formula: 'Singular / Plural', example: 'book → books, child → children' },
+      { id: 'articles', title: 'Articles', uz: 'Artikllar', icon: '🔤', formula: 'a / an / the', example: 'a book, an apple, the sun' },
+      { id: 'present-simple', title: 'Present Simple', uz: 'Hozirgi oddiy zamon', icon: '⏰', formula: 'S + V1 / V1+s', example: 'I work. She works.' },
+      { id: 'present-continuous', title: 'Present Continuous', uz: 'Hozirgi davomli', icon: '🔄', formula: 'S + am/is/are + V-ing', example: 'I am working now.' },
+      { id: 'present-perfect', title: 'Present Perfect', uz: 'Hozirgi tugallangan', icon: '✅', formula: 'S + have/has + V3', example: 'I have finished my work.' },
+      { id: 'past-simple', title: 'Past Simple', uz: 'O\'tgan oddiy zamon', icon: '📅', formula: 'S + V2', example: 'I worked yesterday.' },
+      { id: 'past-continuous', title: 'Past Continuous', uz: 'O\'tgan davomli', icon: '⏳', formula: 'S + was/were + V-ing', example: 'I was working at 5 PM.' },
+      { id: 'future-simple', title: 'Future Simple', uz: 'Kelasi oddiy zamon', icon: '🔮', formula: 'S + will + V1', example: 'I will help you.' },
+      { id: 'modals', title: 'Modal Verbs', uz: 'Modal fe\'llar', icon: '🔑', formula: 'can, must, should, may...', example: 'You must study hard.' },
+      { id: 'passive', title: 'Passive Voice', uz: 'Majhul nisbat', icon: '🔁', formula: 'S + be + V3', example: 'The book was written by him.' },
+      { id: 'conditionals', title: 'Conditionals', uz: 'Shart mayli', icon: '❓', formula: 'If + ..., ...', example: 'If it rains, I will stay home.' },
+      { id: 'reported', title: 'Reported Speech', uz: 'Ko\'chirma gap', icon: '💬', formula: 'He said that...', example: 'He said that he was tired.' }
+    ];
+
+    document.getElementById('grammarTopics').innerHTML = topics.map(t => `
+      <div class="feature-card" style="cursor:pointer;" onclick="openTopic('${t.id}')">
+        <div class="feature-icon">${t.icon}</div>
+        <h3>${t.title}</h3>
+        <p>${t.uz}</p>
+        <span class="badge badge-primary" style="margin-top:0.75rem;">${t.formula}</span>
+      </div>
+    `).join('');
+
+    function openTopic(id) {
+      const t = topics.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('modalTitle').textContent = t.title + ' — ' + t.uz;
+      document.getElementById('modalBody').innerHTML = `
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Formula</h4>
+          <div style="background:var(--bg-tertiary);padding:1rem;border-radius:var(--radius);font-family:monospace;font-size:1.1rem;">${t.formula}</div>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Misollar</h4>
+          <p style="font-size:1.05rem;">${t.example}</p>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Positive</h4>
+          <p>I / You / We / They + base form<br>He / She / It + base form + s/es</p>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Negative</h4>
+          <p>I don't / He doesn't + base form</p>
+        </div>
+        <div style="margin-bottom:1.5rem;">
+          <h4 style="margin-bottom:0.5rem;">Question</h4>
+          <p>Do / Does + subject + base form?</p>
+        </div>
+        <button class="btn btn-primary w-full" onclick="startGrammarQuiz('${t.id}')">Practice Quiz</button>
+      `;
+      document.getElementById('topicModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('topicModal').classList.remove('show');
+    }
+
+    function startGrammarQuiz(id) {
+      closeModal();
+      showToast('Quiz boshlanmoqda... (demo)', 'info');
+      if (Auth.getCurrentUser()) Auth.addXP(15, 'Grammar practice: ' + id);
+    }
+
+    document.getElementById('topicModal').addEventListener('click', (e) => {
+      if (e.target.id === 'topicModal') closeModal();
+    });
+  </script>
+</body>
+</html>

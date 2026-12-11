@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reyting — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .lb-tabs { display:flex; gap:0.5rem; margin-bottom:1.5rem; }
+    .lb-tab { padding:0.6rem 1.25rem; border-radius:var(--radius); font-weight:600; background:var(--bg-tertiary); border:1px solid var(--border); cursor:pointer; }
+    .lb-tab.active { background:var(--gradient-primary); color:white; border-color:transparent; }
+    .lb-row { display:flex; align-items:center; gap:1rem; padding:1rem 1.25rem; background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:0.75rem; transition:var(--transition); }
+    .lb-row:hover { border-color:var(--primary); }
+    .lb-row.me { border-color:var(--primary); background:rgba(99,102,241,0.08); }
+    .lb-rank { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; background:var(--bg-tertiary); }
+    .lb-rank.gold { background:linear-gradient(135deg,#F59E0B,#F97316); color:white; }
+    .lb-rank.silver { background:linear-gradient(135deg,#94A3B8,#64748B); color:white; }
+    .lb-rank.bronze { background:linear-gradient(135deg,#D97706,#B45309); color:white; }
+    .lb-info { flex:1; }
+    .lb-name { font-weight:700; }
+    .lb-level { font-size:0.8rem; color:var(--text-muted); }
+    .lb-xp { font-weight:800; color:var(--primary); font-size:1.1rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">EM</div><span>EnglishMaster</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="courses.html" class="nav-link">Kurslar</a>
+        <a href="leaderboard.html" class="nav-link active">Reyting</a>
+        <a href="dashboard.html" class="nav-link auth-user hidden">Kabinet</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest">Kirish</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm auth-user hidden">Kabinet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Reyting</div>
+      <h1 data-i18n="nav_leaderboard">Reyting</h1>
+      <p>Eng faol o'quvchilar ro'yxati</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2rem;">
+    <div class="container" style="max-width:700px;">
+      <div class="lb-tabs">
+        <button class="lb-tab active" data-period="all">All-time</button>
+        <button class="lb-tab" data-period="monthly">Monthly</button>
+        <button class="lb-tab" data-period="weekly">Weekly</button>
+      </div>
+      <div id="leaderboardList"></div>
+    </div>
+  </section>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script>
+    function renderLeaderboard() {
+      let users = Auth.getUsers().filter(u => u.role !== 'admin' || true);
+      // Add some demo users if few
+      if (users.length < 5) {
+        const demos = [
+          { displayName: 'Aziza Karimova', username: 'aziza', level: 'B2', xp: 2450 },
+          { displayName: 'Bobur Aliyev', username: 'bobur', level: 'B1', xp: 1890 },
+          { displayName: 'Dilnoza Rahimova', username: 'dilnoza', level: 'A2', xp: 1200 },
+          { displayName: 'Jasur Toshmatov', username: 'jasur', level: 'C1', xp: 3200 },
+          { displayName: 'Madina Yusupova', username: 'madina', level: 'B1', xp: 1560 }
+        ];
+        demos.forEach((d, i) => {
+          if (!users.find(u => u.username === d.username)) {
+            users.push({ ...d, id: 'demo_' + i, email: d.username + '@demo.uz', role: 'user' });
+          }
+        });
+      }
+
+      users.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+      const me = Auth.getCurrentUser();
+
+      document.getElementById('leaderboardList').innerHTML = users.slice(0, 20).map((u, i) => {
+        const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+        const isMe = me && me.id === u.id;
+        return `
+          <div class="lb-row ${isMe ? 'me' : ''}">
+            <div class="lb-rank ${rankClass}">${i + 1}</div>
+            <div class="lb-info">
+              <div class="lb-name">${u.displayName || u.username} ${isMe ? '(Siz)' : ''}</div>
+              <div class="lb-level">${u.level || 'A1'}</div>
+            </div>
+            <div class="lb-xp">${u.xp || 0} XP</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderLeaderboard);
+  </script>
+</body>
+</html>

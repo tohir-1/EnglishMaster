@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — EnglishMaster</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">EM</div>
+        <span>EnglishMaster</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" id="sidebarToggle" style="display:none;">☰</button>
+        <div class="lang-switcher">
+          <button class="lang-btn"><span class="lang-current">🇺🇿</span></button>
+          <div class="lang-dropdown">
+            <button class="lang-option" data-lang="uz">🇺🇿 O'zbek</button>
+            <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-option" data-lang="en">🇬🇧 English</button>
+          </div>
+        </div>
+        <button class="theme-btn"><span class="theme-icon">🌙</span></button>
+        <button class="btn btn-secondary btn-sm" onclick="Auth.logout()" data-i18n="nav_logout">Chiqish</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active"><span class="icon">🏠</span> Dashboard</a>
+        <a href="courses.html" class="sidebar-link"><span class="icon">📚</span> <span data-i18n="nav_courses">Kurslar</span></a>
+        <a href="vocabulary.html" class="sidebar-link"><span class="icon">📖</span> <span data-i18n="nav_vocabulary">Lug'at</span></a>
+        <a href="grammar.html" class="sidebar-link"><span class="icon">✍️</span> <span data-i18n="nav_grammar">Grammatika</span></a>
+        <a href="listening.html" class="sidebar-link"><span class="icon">🎧</span> <span data-i18n="nav_listening">Listening</span></a>
+        <a href="speaking.html" class="sidebar-link"><span class="icon">🎤</span> <span data-i18n="nav_speaking">Speaking</span></a>
+        <a href="reading.html" class="sidebar-link"><span class="icon">📰</span> <span data-i18n="nav_reading">Reading</span></a>
+        <a href="writing.html" class="sidebar-link"><span class="icon">✏️</span> <span data-i18n="nav_writing">Writing</span></a>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Exams</div>
+          <a href="ielts.html" class="sidebar-link"><span class="icon">🎯</span> IELTS</a>
+          <a href="cefr.html" class="sidebar-link"><span class="icon">📋</span> CEFR Test</a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">More</div>
+          <a href="daily-challenge.html" class="sidebar-link"><span class="icon">🔥</span> Challenge</a>
+          <a href="leaderboard.html" class="sidebar-link"><span class="icon">🏆</span> <span data-i18n="nav_leaderboard">Reyting</span></a>
+          <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> <span data-i18n="nav_profile">Profil</span></a>
+          <a href="certificate.html" class="sidebar-link"><span class="icon">🎓</span> Certificate</a>
+        </div>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="dashboard-header">
+        <div>
+          <h1><span data-i18n="welcome">Xush kelibsiz</span>, <span id="userName">User</span>! 👋</h1>
+          <p class="user-greeting">Bugun ham o'rganishni davom ettiring</p>
+        </div>
+        <div class="flex gap-2 items-center">
+          <span class="xp-badge" id="userXP">⭐ 0 XP</span>
+          <span class="streak-badge" id="userStreak">🔥 0</span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(99,102,241,0.15);">📊</div>
+          <div class="stat-value" id="statLevel">A1</div>
+          <div class="stat-label">Current Level</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(16,185,129,0.15);">✅</div>
+          <div class="stat-value" id="statLessons">0</div>
+          <div class="stat-label" data-i18n="completed_lessons">Tugallangan darslar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(245,158,11,0.15);">📖</div>
+          <div class="stat-value" id="statWords">0</div>
+          <div class="stat-label" data-i18n="words">So'zlar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(6,182,212,0.15);">🎯</div>
+          <div class="stat-value" id="statGoal">0%</div>
+          <div class="stat-label" data-i18n="daily_goal">Kunlik maqsad</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left column -->
+        <div class="flex flex-col gap-3">
+          <!-- Continue Learning -->
+          <div class="dashboard-card">
+            <h3 data-i18n="continue_learning">Davom ettirish</h3>
+            <div id="continueLessons">
+              <a href="courses.html?level=A1&lesson=1" class="lesson-item">
+                <div class="lesson-icon">📘</div>
+                <div class="lesson-info">
+                  <div class="lesson-title">A1 — Greetings & Introductions</div>
+                  <div class="lesson-meta">Vocabulary • 15 min</div>
+                </div>
+                <span class="btn btn-primary btn-sm" data-i18n="start_lesson">Boshlash</span>
+              </a>
+              <a href="grammar.html?topic=present-simple" class="lesson-item">
+                <div class="lesson-icon">✍️</div>
+                <div class="lesson-info">
+                  <div class="lesson-title">Present Simple</div>
+                  <div class="lesson-meta">Grammar • 20 min</div>
+                </div>
+                <span class="btn btn-secondary btn-sm">Davom</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Daily Challenge -->
+          <div class="dashboard-card">
+            <h3>
+              <span data-i18n="daily_challenge">Kunlik challenge</span>
+              <a href="daily-challenge.html" class="btn btn-sm btn-outline" data-i18n="view_all">Hammasini ko'rish</a>
+            </h3>
+            <div id="dailyChallenges">
+              <div class="challenge-item">
+                <div class="challenge-check" data-id="c1" onclick="toggleChallenge(this)">✓</div>
+                <div style="flex:1;">
+                  <div style="font-weight:600;font-size:0.95rem;">10 ta yangi so'z o'rganish</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">+50 XP</div>
+                </div>
+              </div>
+              <div class="challenge-item">
+                <div class="challenge-check" data-id="c2" onclick="toggleChallenge(this)"></div>
+                <div style="flex:1;">
+                  <div style="font-weight:600;font-size:0.95rem;">5 ta grammar savoli</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">+30 XP</div>
+                </div>
+              </div>
+              <div class="challenge-item">
+                <div class="challenge-check" data-id="c3" onclick="toggleChallenge(this)"></div>
+                <div style="flex:1;">
+                  <div style="font-weight:600;font-size:0.95rem;">5 daqiqa listening</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">+25 XP</div>
+                </div>
+              </div>
+              <div class="challenge-item">
+                <div class="challenge-check" data-id="c4" onclick="toggleChallenge(this)"></div>
+                <div style="flex:1;">
+                  <div style="font-weight:600;font-size:0.95rem;">3 ta inglizcha gap yozish</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">+20 XP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="flex flex-col gap-3">
+          <!-- Word of the Day -->
+          <div class="dashboard-card">
+            <h3 data-i18n="word_of_day">Kunning so'zi</h3>
+            <div class="word-of-day">
+              <div class="word" id="wotdWord">Ambition</div>
+              <div class="phonetic">/æmˈbɪʃ.ən/</div>
+              <div class="translation" id="wotdTranslation">Ambisiya, intilish</div>
+              <p style="font-size:0.9rem;color:var(--text-secondary);font-style:italic;">"Her ambition drove her to success."</p>
+              <button class="btn btn-primary btn-sm" style="margin-top:1rem;" onclick="playWordAudio()">🔊 Play</button>
+            </div>
+          </div>
+
+          <!-- Achievements -->
+          <div class="dashboard-card">
+            <h3 data-i18n="achievements">Yutuqlar</h3>
+            <div class="achievements-row" id="achievementsList">
+              <div class="achievement-badge">
+                <span class="badge-icon">🎯</span>
+                <span class="badge-name">First Lesson</span>
+              </div>
+              <div class="achievement-badge" style="opacity:0.4;">
+                <span class="badge-icon">📚</span>
+                <span class="badge-name">100 Words</span>
+              </div>
+              <div class="achievement-badge" style="opacity:0.4;">
+                <span class="badge-icon">🔥</span>
+                <span class="badge-name">7 Day Streak</span>
+              </div>
+              <div class="achievement-badge" style="opacity:0.4;">
+                <span class="badge-icon">🏆</span>
+                <span class="badge-name">Grammar Master</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level Progress -->
+          <div class="dashboard-card">
+            <h3>Level Progress</h3>
+            <div class="level-progress">
+              <div class="level-info">
+                <span id="currentLevelLabel">A1 — Beginner</span>
+                <span id="levelPercent">15%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="levelProgressBar" style="width:15%"></div>
+              </div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.75rem;">Keyingi daraja: A2 — Elementary</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
